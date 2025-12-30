@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Task-4 To-Do</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div id="app">
+    <header class="site-header">
+      <div class="brand">Tamizhan Skills • Task-4</div>
+    </header>
+
+    <main class="container">
+      <section class="panel todo-panel">
+        <h1 class="panel-title">To-Do List</h1>
+
+        <div class="todo-input-row">
+          <input id="todo-input" placeholder="Add a new task and press Enter" aria-label="New task">
+          <button id="add-btn" class="btn primary glass">Add</button>
+        </div>
+
+        <div class="todo-controls">
+          <div class="filters" role="tablist" aria-label="Filter tasks">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="active">Active</button>
+            <button class="filter" data-filter="completed">Completed</button>
+          </div>
+          <input id="search" placeholder="Search tasks" aria-label="Search tasks">
+        </div>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+        <div class="todo-actions">
+          <button id="clear-completed" class="btn glass">Clear completed</button>
+          <button id="export-json" class="btn glass">Export JSON</button>
+          <label class="btn glass import-label">Import
+            <input id="import-json" type="file" accept="application/json" aria-label="Import JSON">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel contact-panel">
+        <h1 class="panel-title">Contact Admin</h1>
+
+        <form id="contactForm" novalidate>
+          <label class="field">
+            <span>Full name *</span>
+            <input id="name" name="name" type="text" placeholder="Your name" aria-required="true">
+            <small id="err-name" class="error" aria-live="polite"></small>
+          </label>
+
+          <label class="field">
+            <span>Email *</span>
+            <input id="email" name="email" type="email" placeholder="you@example.com" aria-required="true">
+            <small id="err-email" class="error" aria-live="polite"></small>
+          </label>
+
+          <label class="field">
+            <span>Message *</span>
+            <textarea id="message" name="message" rows="5" placeholder="Your message" aria-required="true"></textarea>
+            <small id="err-message" class="error" aria-live="polite"></small>
+          </label>
+
+          <div class="form-actions">
+            <button id="send-btn" class="btn primary glass" type="submit">Send</button>
+            <button class="btn glass" type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="success-screen" class="success-screen hidden" role="status" aria-live="polite">
+    <div class="tick-circle">
+      <div class="tick">✔</div>
+    </div>
+    <h1 class="success-text">Form submitted successfully</h1>
+    <div class="success-detail" id="success-detail"></div>
+    <button id="back-btn" class="btn primary glass">Go Back</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

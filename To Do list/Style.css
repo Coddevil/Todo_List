@@ -1,0 +1,240 @@
+:root{
+  --accent1:#6ff0c1;
+  --accent2:#7ae0ff;
+  --muted:#b9bfd8;
+  --panel:rgba(255,255,255,0.08);
+  --glass:rgba(255,255,255,0.12);
+  --font:'Poppins',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:var(--font)}
+html,body{height:100%}
+body{
+  background:#000;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#fff;
+}
+.bg{
+  position:fixed;
+  inset:0;
+  background:url("https://media.istockphoto.com/id/1183329518/photo/cosmic-nebula-and-the-shining-stars.jpg?s=612x612&w=0&k=20&c=vUDLnwMgAfur-NimT59lWDWFzVkdlaiyzx4OPXG_hBU=") center/cover no-repeat;
+  filter:blur(2px) brightness(1);
+  z-index:-1;
+}
+.site-header{
+  padding:18px;
+  text-align:center;
+  font-size:20px;
+  font-weight:800;
+  color:var(--accent1);
+}
+.container{
+  max-width:920px;
+  margin:20px auto 60px;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+  padding:0 16px;
+}
+.panel{
+  padding:20px;
+  border-radius:20px;
+  background:var(--panel);
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 30px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.02);
+}
+.panel-title{
+  font-size:22px;
+  margin-bottom:14px;
+}
+.todo-input-row{
+  display:flex;
+  gap:10px;
+}
+#todo-input{
+  flex:1;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(0,0,0,0.3);
+  color:#fff;
+  outline:none;
+}
+.btn{
+  padding:10px 16px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(6px);
+  color:#fff;
+}
+.primary{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:#001218;
+  font-weight:700;
+}
+.todo-controls{
+  display:flex;
+  justify-content:space-between;
+  margin:16px 0;
+  gap:10px;
+}
+.filters{
+  display:flex;
+  gap:8px;
+}
+.filter{
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(0,0,0,0.3);
+  color:#eee;
+  cursor:pointer;
+}
+.filter.active{
+  background:var(--glass);
+}
+#search{
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(0,0,0,0.3);
+  color:#fff;
+  flex:1;
+  outline:none;
+}
+.todo-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.todo-item{
+  padding:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  background:rgba(255,255,255,0.08);
+  border-radius:14px;
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.02);
+}
+.left{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex:1;
+}
+.todo-title{
+  font-size:16px;
+  font-weight:600;
+}
+.todo-edit{
+  width:100%;
+  padding:8px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.08);
+  border:none;
+  color:#fff;
+  outline:none;
+}
+.todo-actions{
+  display:flex;
+  gap:10px;
+}
+.icon-btn{
+  background:rgba(255,255,255,0.06);
+  padding:6px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  color:#fff;
+  border:none;
+}
+.icon-btn:hover{transform:translateY(-2px)}
+.contact-panel .field{
+  display:flex;
+  flex-direction:column;
+  margin-bottom:14px;
+}
+.contact-panel input,
+.contact-panel textarea{
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  outline:none;
+}
+.error{
+  color:#ffb3b3;
+  font-size:13px;
+  margin-top:6px;
+  min-height:18px;
+}
+.form-actions{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+.import-label input{display:none}
+.success-screen{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  z-index:999;
+  text-align:center;
+}
+.hidden{display:none}
+.tick-circle{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:72px;
+  color:#001218;
+  box-shadow:0 18px 60px rgba(34,238,200,0.12);
+  transform:scale(0.88);
+  animation:pop 420ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes pop{to{transform:scale(1)}}
+.success-text{
+  font-size:26px;
+  font-weight:700;
+  color:#e8fff8;
+}
+.success-detail{
+  color:var(--muted);
+  font-size:14px;
+}
+.toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:12px 16px;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  border-radius:14px;
+  color:#001218;
+  opacity:0;
+  transform:translateY(10px);
+  transition:all .25s ease;
+  z-index:9999;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+@media (max-width:720px){
+  .container{padding:0 12px}
+  .todo-controls{flex-direction:column;align-items:stretch;gap:12px}
+  #search{width:100%}
+}
